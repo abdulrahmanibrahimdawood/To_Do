@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:to_do/managers/cubit/task_cubit.dart';
+import 'package:to_do/managers/bloc/bloc/task_bloc.dart';
 
 void main() {
   runApp(const MyApp());
@@ -32,8 +32,8 @@ class MyHomePage extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
       body: BlocProvider(
-        create: (context) => TaskCubit(),
-        child: BlocBuilder<TaskCubit, TaskState>(
+        create: (context) => TaskBloc(),
+        child: BlocBuilder<TaskBloc, TaskState>(
           builder: (context, state) {
             return Column(
               children: [
@@ -44,7 +44,9 @@ class MyHomePage extends StatelessWidget {
                 ElevatedButton(
                   onPressed: () {
                     if (controller.text.isEmpty) return;
-                    context.read<TaskCubit>().addTask(controller.text);
+                    context.read<TaskBloc>().add(
+                      AddTaskEvent(title: controller.text),
+                    );
                     controller.clear();
                   },
                   child: Text('Add task'),
@@ -58,15 +60,15 @@ class MyHomePage extends StatelessWidget {
                         leading: Checkbox(
                           value: state.tasksList[index].isCompleted,
                           onChanged: (value) {
-                            context.read<TaskCubit>().toggleTask(
-                              state.tasksList[index].id,
+                            context.read<TaskBloc>().add(
+                              ToggleTaskEvent(id: state.tasksList[index].id),
                             );
                           },
                         ),
                         trailing: IconButton(
                           onPressed: () {
-                            context.read<TaskCubit>().removeTask(
-                              state.tasksList[index].id,
+                            context.read<TaskBloc>().add(
+                              RemoveTaskEvent(id: state.tasksList[index].id),
                             );
                           },
                           icon: Icon(Icons.delete),
