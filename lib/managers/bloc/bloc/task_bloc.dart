@@ -1,12 +1,12 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:to_do/models/task_model.dart';
 import 'package:uuid/uuid.dart';
 
 part 'task_event.dart';
 part 'task_state.dart';
 
-class TaskBloc extends Bloc<TaskEvent, TaskState> {
+class TaskBloc extends HydratedBloc<TaskEvent, TaskState> {
   TaskBloc() : super(TaskInitial()) {
     on<AddTaskEvent>((event, emit) {
       final model = TaskModel(
@@ -30,5 +30,15 @@ class TaskBloc extends Bloc<TaskEvent, TaskState> {
       }).toList();
       emit(UpdateTask(newList));
     });
+  }
+
+  @override
+  TaskState? fromJson(Map<String, dynamic> json) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Map<String, dynamic>? toJson(TaskState state) {
+    throw UnimplementedError();
   }
 }
