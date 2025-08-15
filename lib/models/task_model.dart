@@ -21,4 +21,16 @@ class TaskModel extends Equatable {
 
   @override
   List<Object?> get props => [id, title, isCompleted];
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'title': title,
+    'isCompleted': isCompleted,
+  };
+  factory TaskModel.fromJson(Map<String, dynamic> json) {
+    return TaskModel(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      isCompleted: json['isCompleted'] as bool,
+    );
+  }
 }

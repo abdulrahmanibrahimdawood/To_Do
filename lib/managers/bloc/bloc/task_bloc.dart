@@ -34,11 +34,15 @@ class TaskBloc extends HydratedBloc<TaskEvent, TaskState> {
 
   @override
   TaskState? fromJson(Map<String, dynamic> json) {
-    throw UnimplementedError();
+    return UpdateTask(
+      (json['todoList'] as List<dynamic>)
+          .map((e) => TaskModel.fromJson(e))
+          .toList(),
+    );
   }
 
   @override
   Map<String, dynamic>? toJson(TaskState state) {
-    throw UnimplementedError();
+    return {"todoList": state.tasksList.map((todo) => todo.toJson()).toList()};
   }
 }
